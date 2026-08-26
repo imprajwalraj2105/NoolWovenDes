@@ -1,0 +1,113 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    background-color: #FAF7F2;
+    color: #22201E;
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, .font-serif {
+    font-family: 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
+  }
+}
+
+/* Custom Silk / Weave texture overlays */
+.saree-weave-bg {
+  background-image: 
+    radial-gradient(rgba(197, 160, 89, 0.08) 1px, transparent 1px),
+    radial-gradient(rgba(88, 17, 26, 0.04) 1px, transparent 1px);
+  background-size: 16px 16px;
+  background-position: 0 0, 8px 8px;
+}
+
+.gold-gradient-text {
+  background: linear-gradient(135deg, #9A7731 0%, #C5A059 40%, #E8D4A2 70%, #B8860B 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.gold-border-gradient {
+  border-image: linear-gradient(to right, #9A7731, #C5A059, #E8D4A2, #9A7731) 1;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #FAF7F2;
+}
+::-webkit-scrollbar-thumb {
+  background: #D5C7AF;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #C5A059;
+}
+
+/* Saree Curtain Fall Animation Keyframes */
+@keyframes curtainFallDiagonal {
+  0% {
+    transform: translate3d(120%, -120%, 0) skewX(-12deg) rotate(-4deg);
+    opacity: 0.95;
+    clip-path: polygon(100% 0, 100% 0, 100% 100%, 100% 100%);
+  }
+  30% {
+    opacity: 1;
+  }
+  70% {
+    transform: translate3d(-10%, 10%, 0) skewX(4deg) rotate(1deg);
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+  }
+  88% {
+    transform: translate3d(2%, -2%, 0) skewX(-1deg) rotate(0deg);
+  }
+  100% {
+    transform: translate3d(0, 0, 0) skewX(0deg) rotate(0deg);
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+  }
+}
+
+@keyframes fabricWave {
+  0%, 100% {
+    filter: drop-shadow(-8px 12px 24px rgba(0, 0, 0, 0.35));
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    filter: drop-shadow(-14px 18px 30px rgba(0, 0, 0, 0.45));
+    transform: translateY(-4px) rotate(-0.3deg);
+  }
+}
+
+@keyframes zariGleam {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.animate-curtain-fall {
+  animation: curtainFallDiagonal 2.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-fabric-wave {
+  animation: fabricWave 6s ease-in-out infinite;
+}
+
+.zari-gleam {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(232, 212, 162, 0.6) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  background-size: 200% 100%;
+  animation: zariGleam 4s infinite linear;
+}
